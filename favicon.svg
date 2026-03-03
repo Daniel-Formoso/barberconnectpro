@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="16" fill="#00030C"/>
+
+  <!-- Scissors blades crossing -->
+  <!-- Top-left blade -->
+  <line x1="7" y1="7" x2="22" y2="22" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/>
+  <!-- Bottom-left blade -->
+  <line x1="7" y1="25" x2="22" y2="10" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Pivot screw -->
+  <circle cx="16" cy="16" r="1.5" fill="#E1AF65"/>
+
+  <!-- Handle rings (top-left) -->
+  <circle cx="7" cy="7" r="3.5" stroke="#E1AF65" stroke-width="1.5" fill="none"/>
+  <!-- Handle rings (bottom-left) -->
+  <circle cx="7" cy="25" r="3.5" stroke="#E1AF65" stroke-width="1.5" fill="none"/>
+
+  <!-- Gold accent dot inside handles -->
+  <circle cx="7" cy="7" r="1.2" fill="#E1AF65" opacity="0.5"/>
+  <circle cx="7" cy="25" r="1.2" fill="#E1AF65" opacity="0.5"/>
+</svg>
