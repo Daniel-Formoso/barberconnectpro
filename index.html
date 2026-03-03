@@ -1,911 +1,2248 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BarberConnect Pro — Agendamento Online para Barbearias</title>
-  <meta name="description" content="Sistema profissional de agendamento online para barbearias. Controle total da sua equipe, zero horários duplicados e link exclusivo para seus clientes." />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-
-  <!-- Custom Scissors Cursor -->
-  <div class="cursor-scissors" id="cursorScissors">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="6" cy="6" r="3" stroke="#E1AF65" stroke-width="1.5" fill="none"/>
-      <circle cx="6" cy="18" r="3" stroke="#E1AF65" stroke-width="1.5" fill="none"/>
-      <line x1="8.5" y1="7.5" x2="18" y2="18" stroke="#E1AF65" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="8.5" y1="16.5" x2="18" y2="6" stroke="#E1AF65" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-  </div>
-  <div class="cursor-trail" id="cursorTrail"></div>
-
-  <!-- Animated Background -->
-  <div class="bg-animated" id="bgAnimated" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="bg-orb bg-orb--1"></div>
-    <div class="bg-orb bg-orb--2"></div>
-    <div class="bg-orb bg-orb--3"></div>
-    <div class="bg-orb bg-orb--4"></div>
-    <div class="bg-orb bg-orb--5"></div>
-    <div class="bg-noise"></div>
-    <canvas class="bg-particles-canvas" id="bgParticlesCanvas"></canvas>
-  </div>
-
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- ========== NAVBAR ========== -->
-  <nav class="navbar" id="navbar">
-    <div class="container navbar__inner">
-      <a href="#" class="navbar__logo">
-        <span class="logo-icon">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
-            <path d="M10 8v16M14 8c3 0 5 1.5 5 4s-2 4-5 4M14 16c4 0 6 1.5 6 4s-2.5 4-6 4" stroke="#00030C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#E1AF65"/><stop offset="1" stop-color="#c8943e"/></linearGradient></defs>
-          </svg>
-        </span>
-        <span class="logo-text">BarberConnect <span class="logo-highlight">Pro</span></span>
-      </a>
-      <ul class="navbar__links" id="navLinks">
-        <li><a href="#como-funciona">Como Funciona</a></li>
-        <li><a href="#recursos">Recursos</a></li>
-        <li><a href="#diferenciais">Diferenciais</a></li>
-        <li><a href="#planos">Planos</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-      <a href="#planos" class="btn btn--gold btn--sm navbar__cta">Começar Agora</a>
-      <button class="navbar__toggle" id="navToggle" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
-      </button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BarberConnect Pro — Agendamento Online para Barbearias</title>
+    <meta
+      name="description"
+      content="Sistema profissional de agendamento online para barbearias. Controle total da sua equipe, zero horários duplicados e link exclusivo para seus clientes."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Custom Scissors Cursor -->
+    <div class="cursor-scissors" id="cursorScissors">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          cx="6"
+          cy="6"
+          r="3"
+          stroke="#E1AF65"
+          stroke-width="1.5"
+          fill="none"
+        />
+        <circle
+          cx="6"
+          cy="18"
+          r="3"
+          stroke="#E1AF65"
+          stroke-width="1.5"
+          fill="none"
+        />
+        <line
+          x1="8.5"
+          y1="7.5"
+          x2="18"
+          y2="18"
+          stroke="#E1AF65"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+        <line
+          x1="8.5"
+          y1="16.5"
+          x2="18"
+          y2="6"
+          stroke="#E1AF65"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </svg>
     </div>
-  </nav>
+    <div class="cursor-trail" id="cursorTrail"></div>
 
-  <!-- Mobile Sidebar Overlay -->
-  <div class="mobile-overlay" id="mobileOverlay"></div>
-  <aside class="mobile-sidebar" id="mobileSidebar">
-    <div class="mobile-sidebar__header">
-      <span class="logo-text logo-text--sm">BarberConnect <span class="logo-highlight">Pro</span></span>
-      <button class="mobile-sidebar__close" id="mobileSidebarClose" aria-label="Fechar menu">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/></svg>
-      </button>
+    <!-- Animated Background -->
+    <div class="bg-animated" id="bgAnimated" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="bg-orb bg-orb--1"></div>
+      <div class="bg-orb bg-orb--2"></div>
+      <div class="bg-orb bg-orb--3"></div>
+      <div class="bg-orb bg-orb--4"></div>
+      <div class="bg-orb bg-orb--5"></div>
+      <div class="bg-noise"></div>
+      <canvas class="bg-particles-canvas" id="bgParticlesCanvas"></canvas>
     </div>
-    <nav class="mobile-sidebar__nav">
-      <a href="#como-funciona" class="mobile-sidebar__link">Como Funciona</a>
-      <a href="#recursos" class="mobile-sidebar__link">Recursos</a>
-      <a href="#diferenciais" class="mobile-sidebar__link">Diferenciais</a>
-      <a href="#planos" class="mobile-sidebar__link">Planos</a>
-      <a href="#faq" class="mobile-sidebar__link">FAQ</a>
-    </nav>
-    <div class="mobile-sidebar__footer">
-      <a href="#planos" class="btn btn--gold btn--full mobile-sidebar__cta">Começar Agora</a>
-      <p class="mobile-sidebar__copy">Sistema profissional para barbearias</p>
-    </div>
-  </aside>
 
-  <!-- ========== HERO ========== -->
-  <section class="hero" id="hero">
-    <div class="particles-container" id="heroParticles"></div>
-    <div class="container hero__inner">
-      <div class="hero__content">
-        <span class="hero__badge">Sistema profissional para barbearias</span>
-        <h1 class="hero__title">
-          Sua barbearia organizada.<br />
-          Seus horários sempre <span class="text-gold text-gold-animated">preenchidos.</span>
-        </h1>
-        <p class="hero__subtitle">
-          Agendamento online profissional com controle total da sua equipe e zero risco de horário duplicado.
-        </p>
-        <ul class="hero__bullets">
-          <li>
-            <svg class="icon-check" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".15"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Link exclusivo para agendamento
-          </li>
-          <li>
-            <svg class="icon-check" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".15"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Controle completo de horários
-          </li>
-          <li>
-            <svg class="icon-check" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".15"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Gestão de profissionais
-          </li>
-          <li>
-            <svg class="icon-check" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".15"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Notificações automáticas por e-mail
-          </li>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+      <div class="container navbar__inner">
+        <a href="#" class="navbar__logo">
+          <span class="logo-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="url(#logoGrad)" />
+              <path
+                d="M10 8v16M14 8c3 0 5 1.5 5 4s-2 4-5 4M14 16c4 0 6 1.5 6 4s-2.5 4-6 4"
+                stroke="#00030C"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                  <stop stop-color="#E1AF65" />
+                  <stop offset="1" stop-color="#c8943e" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="logo-text"
+            >BarberConnect <span class="logo-highlight">Pro</span></span
+          >
+        </a>
+        <ul class="navbar__links" id="navLinks">
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
-        <div class="hero__actions">
-          <a href="#planos" class="btn btn--gold">Começar Agora</a>
-          <a href="#como-funciona" class="btn btn--outline">Ver Como Funciona</a>
-        </div>
+        <a href="#planos" class="btn btn--gold btn--sm navbar__cta"
+          >Começar Agora</a
+        >
+        <button class="navbar__toggle" id="navToggle" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <div class="hero__visual">
-        <div class="mockup-wrapper">
-          <!-- Dashboard Mockup -->
-          <div class="mockup mockup--dashboard">
-            <div class="mockup__bar">
-              <span class="dot dot--red"></span>
-              <span class="dot dot--yellow"></span>
-              <span class="dot dot--green"></span>
-              <span class="mockup__bar-title">Dashboard — BarberConnect Pro</span>
-            </div>
-            <div class="mockup__body">
-              <div class="mock-sidebar">
-                <div class="mock-sidebar__logo"></div>
-                <div class="mock-sidebar__item active"></div>
-                <div class="mock-sidebar__item"></div>
-                <div class="mock-sidebar__item"></div>
-                <div class="mock-sidebar__item"></div>
-                <div class="mock-sidebar__item"></div>
-              </div>
-              <div class="mock-content">
-                <div class="mock-stats">
-                  <div class="mock-stat">
-                    <div class="mock-stat__number">127</div>
-                    <div class="mock-stat__label">Agendamentos</div>
-                  </div>
-                  <div class="mock-stat">
-                    <div class="mock-stat__number">R$ 4.800</div>
-                    <div class="mock-stat__label">Faturamento</div>
-                  </div>
-                  <div class="mock-stat">
-                    <div class="mock-stat__number">94%</div>
-                    <div class="mock-stat__label">Confirmados</div>
-                  </div>
-                </div>
-                <div class="mock-chart">
-                  <div class="mock-chart__bars">
-                    <div class="mock-chart__bar" style="height:45%"></div>
-                    <div class="mock-chart__bar" style="height:65%"></div>
-                    <div class="mock-chart__bar" style="height:80%"></div>
-                    <div class="mock-chart__bar" style="height:55%"></div>
-                    <div class="mock-chart__bar" style="height:90%"></div>
-                    <div class="mock-chart__bar" style="height:70%"></div>
-                    <div class="mock-chart__bar" style="height:60%"></div>
-                  </div>
-                </div>
-                <div class="mock-table">
-                  <div class="mock-table__row header">
-                    <span>Cliente</span><span>Serviço</span><span>Horário</span><span>Status</span>
-                  </div>
-                  <div class="mock-table__row">
-                    <span class="mock-avatar"></span><span class="mock-line w60"></span><span class="mock-line w40"></span><span class="mock-badge confirmed">Confirmado</span>
-                  </div>
-                  <div class="mock-table__row">
-                    <span class="mock-avatar"></span><span class="mock-line w50"></span><span class="mock-line w40"></span><span class="mock-badge confirmed">Confirmado</span>
-                  </div>
-                  <div class="mock-table__row">
-                    <span class="mock-avatar"></span><span class="mock-line w70"></span><span class="mock-line w40"></span><span class="mock-badge pending">Pendente</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Booking Mockup -->
-          <div class="mockup mockup--booking">
-            <div class="mockup__bar">
-              <span class="dot dot--red"></span>
-              <span class="dot dot--yellow"></span>
-              <span class="dot dot--green"></span>
-              <span class="mockup__bar-title">Agendamento Online</span>
-            </div>
-            <div class="mockup__body mockup__body--booking">
-              <div class="mock-booking-header">
-                <div class="mock-booking-logo"></div>
-                <div class="mock-booking-title">Barbearia Premium</div>
-              </div>
-              <div class="mock-booking-service">
-                <div class="mock-booking-label">Serviço</div>
-                <div class="mock-booking-option selected">
-                  <span class="mock-icon">✂</span>
-                  <span>Corte + Barba</span>
-                  <span class="mock-price">R$ 60</span>
-                </div>
-              </div>
-              <div class="mock-booking-pro">
-                <div class="mock-booking-label">Profissional</div>
-                <div class="mock-booking-avatars">
-                  <div class="mock-pro-avatar selected"></div>
-                  <div class="mock-pro-avatar"></div>
-                  <div class="mock-pro-avatar"></div>
-                </div>
-              </div>
-              <div class="mock-booking-time">
-                <div class="mock-booking-label">Horário</div>
-                <div class="mock-booking-slots">
-                  <span class="mock-slot">09:00</span>
-                  <span class="mock-slot selected">10:30</span>
-                  <span class="mock-slot">14:00</span>
-                  <span class="mock-slot">16:00</span>
-                </div>
-              </div>
-              <div class="mock-booking-btn">Confirmar Agendamento</div>
-            </div>
-          </div>
-        </div>
+    </nav>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <aside class="mobile-sidebar" id="mobileSidebar">
+      <div class="mobile-sidebar__header">
+        <span class="logo-text logo-text--sm"
+          >BarberConnect <span class="logo-highlight">Pro</span></span
+        >
+        <button
+          class="mobile-sidebar__close"
+          id="mobileSidebarClose"
+          aria-label="Fechar menu"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="4" y1="4" x2="16" y2="16" />
+            <line x1="16" y1="4" x2="4" y2="16" />
+          </svg>
+        </button>
       </div>
-    </div>
-    <div class="hero__bg-glow"></div>
-  </section>
-
-  <hr class="glow-line" />
-
-  <!-- ========== PROBLEMA ========== -->
-  <section class="section section--dark" id="problema">
-    <div class="container">
-      <div class="problem__inner" data-animate="fade-up">
-        <div class="problem__icon">
-          <svg width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="28" fill="#E1AF65" opacity=".1"/><path d="M28 18v12M28 36h.02" stroke="#E1AF65" stroke-width="3" stroke-linecap="round"/></svg>
-        </div>
-        <h2 class="section__title">Você ainda agenda pelo WhatsApp?</h2>
-        <div class="problem__grid" data-stagger>
-          <div class="problem__card tilt-card">
-            <div class="problem__card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#E1AF65" stroke-width="2"/></svg>
-            </div>
-            <h3>Mensagens fora de horário</h3>
-            <p>Clientes mandando mensagem às 23h pedindo horário. Você responde no dia seguinte e já perdeu o cliente.</p>
-          </div>
-          <div class="problem__card tilt-card">
-            <div class="problem__card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 7V3m8 4V3M3 11h18M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/><path d="M12 15l-1-1m0 0l1-1m-1 1h4" stroke="#E1AF65" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Horários duplicados</h3>
-            <p>Dois clientes marcados no mesmo horário. Um vai embora frustrado e nunca mais volta.</p>
-          </div>
-          <div class="problem__card tilt-card">
-            <div class="problem__card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Esquecimento de clientes</h3>
-            <p>Sem lembrete, o cliente esquece. Cadeira vazia, faturamento perdido.</p>
-          </div>
-          <div class="problem__card tilt-card">
-            <div class="problem__card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4zM9 9l6 6M15 9l-6 6" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Confusão na agenda</h3>
-            <p>Caderno, celular, memória... Informação espalhada gera erro e retrabalho.</p>
-          </div>
-          <div class="problem__card tilt-card">
-            <div class="problem__card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Perda de faturamento</h3>
-            <p>Cada horário vago é dinheiro perdido. Sem sistema, você não sabe quantos clientes deixou escapar.</p>
-          </div>
-        </div>
-        <p class="problem__conclusion">
-          Barbearia profissional precisa de <strong>sistema profissional.</strong>
-        </p>
+      <nav class="mobile-sidebar__nav">
+        <a href="#como-funciona" class="mobile-sidebar__link">Como Funciona</a>
+        <a href="#recursos" class="mobile-sidebar__link">Recursos</a>
+        <a href="#diferenciais" class="mobile-sidebar__link">Diferenciais</a>
+        <a href="#planos" class="mobile-sidebar__link">Planos</a>
+        <a href="#faq" class="mobile-sidebar__link">FAQ</a>
+      </nav>
+      <div class="mobile-sidebar__footer">
+        <a href="#planos" class="btn btn--gold btn--full mobile-sidebar__cta"
+          >Começar Agora</a
+        >
+        <p class="mobile-sidebar__copy">Sistema profissional para barbearias</p>
       </div>
-    </div>
-  </section>
+    </aside>
 
-  <hr class="glow-line" />
-
-  <!-- ========== COMO FUNCIONA ========== -->
-  <section class="section" id="como-funciona">
-    <div class="container">
-      <span class="section__badge" data-animate="fade-up">Solução</span>
-      <h2 class="section__title" data-animate="fade-up">Como o BarberConnect Pro resolve isso</h2>
-      <div class="solution__grid">
-        <div class="solution__card tilt-card" data-animate="fade-up" data-delay="0">
-          <div class="solution__card-icon">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#E1AF65" opacity=".1"/><path d="M16 20h16M16 26h10M24 14a10 10 0 110 20 10 10 0 010-20z" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Agendamento Online 24h</h3>
-          <p>Seu cliente agenda sozinho, a qualquer momento, pelo link exclusivo da sua barbearia. Sem espera, sem mensagem, sem complicação.</p>
-        </div>
-        <div class="solution__card tilt-card" data-animate="fade-up" data-delay="100">
-          <div class="solution__card-icon">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#E1AF65" opacity=".1"/><path d="M17 24l4 4 8-8" stroke="#E1AF65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="14" width="24" height="22" rx="3" stroke="#E1AF65" stroke-width="2"/><path d="M20 10v6M28 10v6" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Controle Inteligente de Horários</h3>
-          <p>O sistema impede automaticamente que dois clientes marquem o mesmo horário. Acabou a confusão e o constrangimento.</p>
-        </div>
-        <div class="solution__card tilt-card" data-animate="fade-up" data-delay="200">
-          <div class="solution__card-icon">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#E1AF65" opacity=".1"/><circle cx="20" cy="20" r="5" stroke="#E1AF65" stroke-width="2"/><circle cx="30" cy="22" r="4" stroke="#E1AF65" stroke-width="2"/><path d="M12 36c0-4 4-7 8-7s8 3 8 7M26 34c0-3 2.5-5.5 5-5.5s5 2.5 5 5.5" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Gestão Completa da Equipe</h3>
-          <p>Cada barbeiro com seus próprios horários, serviços e painel. Organização total sem dor de cabeça.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="glow-line" />
-
-  <!-- ========== FLUXO DE AGENDAMENTO ========== -->
-  <section class="section section--dark" id="fluxo">
-    <div class="container">
-      <span class="section__badge" data-animate="fade-up">Experiência do cliente</span>
-      <h2 class="section__title" data-animate="fade-up">Agendamento simples em 6 passos</h2>
-      <p class="section__subtitle" data-animate="fade-up">Veja como é fácil para seu cliente marcar um horário.</p>
-      <div class="flow__grid">
-        <div class="flow__step" data-animate="fade-up" data-delay="0">
-          <div class="flow__number">1</div>
-          <div class="flow__icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M8 8h16v16H8z" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/><path d="M12 14h4M12 18h8" stroke="#E1AF65" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Escolha do Serviço</h3>
-          <p>O cliente seleciona o que precisa: corte, barba, combo ou qualquer serviço que você cadastrar.</p>
-        </div>
-        <div class="flow__step" data-animate="fade-up" data-delay="80">
-          <div class="flow__number">2</div>
-          <div class="flow__icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="13" r="5" stroke="#E1AF65" stroke-width="2"/><path d="M8 27c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Escolha do Profissional</h3>
-          <p>Mostra os barbeiros disponíveis para aquele serviço, com nome e foto.</p>
-        </div>
-        <div class="flow__step" data-animate="fade-up" data-delay="160">
-          <div class="flow__number">3</div>
-          <div class="flow__icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="18" rx="3" stroke="#E1AF65" stroke-width="2"/><path d="M6 14h20M11 5v5M21 5v5" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Seleção de Data</h3>
-          <p>Calendário claro mostrando os dias com disponibilidade.</p>
-        </div>
-        <div class="flow__step" data-animate="fade-up" data-delay="240">
-          <div class="flow__number">4</div>
-          <div class="flow__icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#E1AF65" stroke-width="2"/><path d="M16 10v6l4 2" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Seleção de Horário</h3>
-          <p>Apenas horários realmente disponíveis são exibidos. Sem conflito.</p>
-        </div>
-        <div class="flow__step" data-animate="fade-up" data-delay="320">
-          <div class="flow__number">5</div>
-          <div class="flow__icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="8" y="6" width="16" height="20" rx="3" stroke="#E1AF65" stroke-width="2"/><path d="M12 12h8M12 16h8M12 20h5" stroke="#E1AF65" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Dados do Cliente</h3>
-          <p>Nome, telefone e e-mail. Rápido e sem cadastro complicado.</p>
-        </div>
-        <div class="flow__step" data-animate="fade-up" data-delay="400">
-          <div class="flow__number">6</div>
-          <div class="flow__icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#E1AF65" stroke-width="2"/><path d="M11 16l3 3 7-7" stroke="#E1AF65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Confirmação</h3>
-          <p>Agendamento confirmado na hora. Cliente e barbeiro recebem notificação por e-mail.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="glow-line" />
-
-  <!-- ========== RECURSOS ========== -->
-  <section class="section" id="recursos">
-    <div class="container">
-      <span class="section__badge" data-animate="fade-up">Recursos</span>
-      <h2 class="section__title" data-animate="fade-up">Tudo que você precisa em um só lugar</h2>
-
-      <!-- Dono -->
-      <div class="features__block" data-animate="fade-up">
-        <div class="features__block-header">
-          <div class="features__block-icon">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="5" width="22" height="18" rx="3" stroke="#E1AF65" stroke-width="2"/><path d="M3 11h22" stroke="#E1AF65" stroke-width="2"/><circle cx="8" cy="17" r="1.5" fill="#E1AF65"/></svg>
-          </div>
-          <h3>Para o Dono da Barbearia</h3>
-        </div>
-        <div class="features__list" data-stagger>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Dashboard com métricas</strong><span>Agendamentos, faturamento e desempenho em uma visão clara.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Gestão de serviços</strong><span>Cadastre, edite e organize todos os serviços da barbearia.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Gestão de profissionais</strong><span>Adicione barbeiros, defina especialidades e atribua serviços.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Controle de horários</strong><span>Defina horários de funcionamento e intervalos por dia.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Férias e ausências</strong><span>Bloqueie datas e o sistema remove automaticamente a disponibilidade.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Branding personalizado</strong><span>Logo, cores e informações da sua barbearia na página de agendamento.</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Barbeiro -->
-      <div class="features__block" data-animate="fade-up">
-        <div class="features__block-header">
-          <div class="features__block-icon">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="10" r="5" stroke="#E1AF65" stroke-width="2"/><path d="M6 25c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Para o Barbeiro</h3>
-        </div>
-        <div class="features__list" data-stagger>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Dashboard individual</strong><span>Cada profissional vê apenas seus próprios agendamentos.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Confirmação de agendamentos</strong><span>Confirme ou recuse solicitações diretamente pelo painel.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Perfil profissional personalizado</strong><span>Foto, bio e especialidades visíveis para o cliente.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Visualização de horários</strong><span>Calendário completo com visão diária, semanal ou mensal.</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cliente -->
-      <div class="features__block" data-animate="fade-up">
-        <div class="features__block-header">
-          <div class="features__block-icon">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3l3 6 6.5 1-4.7 4.6 1.1 6.5L14 18l-5.9 3.1 1.1-6.5L4.5 10l6.5-1z" stroke="#E1AF65" stroke-width="2" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Para o Cliente</h3>
-        </div>
-        <div class="features__list" data-stagger>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Link exclusivo</strong><span>Acesso direto à página de agendamento da barbearia.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Cancelamento online</strong><span>Cancele sem precisar ligar ou mandar mensagem.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Reagendamento</strong><span>Precisa mudar o horário? É só acessar e alterar.</span></div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-item__icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12"/><path d="M6 10.5l2.5 2.5L14 8" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <div><strong>Interface simples e rápida</strong><span>Design intuitivo que funciona bem no celular e no computador.</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="glow-line" />
-
-  <!-- ========== DIFERENCIAIS ========== -->
-  <section class="section section--dark" id="diferenciais">
-    <div class="container">
-      <span class="section__badge" data-animate="fade-up">Diferenciais</span>
-      <h2 class="section__title" data-animate="fade-up">Por que somos diferentes?</h2>
-      <div class="diff__grid" data-stagger>
-        <div class="diff__card tilt-card" data-animate="fade-up" data-delay="0">
-          <div class="diff__card-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#E1AF65" opacity=".1"/><path d="M14 20l4 4 8-8" stroke="#E1AF65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Anti-overbooking</h3>
-          <p>Nunca mais dois clientes no mesmo horário. O sistema garante que cada vaga seja única.</p>
-        </div>
-        <div class="diff__card tilt-card" data-animate="fade-up" data-delay="80">
-          <div class="diff__card-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#E1AF65" opacity=".1"/><path d="M13 14h14v12H13z" stroke="#E1AF65" stroke-width="2"/><path d="M20 14v12M13 20h14" stroke="#E1AF65" stroke-width="1.5" stroke-dasharray="2 2"/></svg>
-          </div>
-          <h3>Ambiente exclusivo</h3>
-          <p>Cada barbearia tem seu próprio ambiente seguro. Seus dados são só seus.</p>
-        </div>
-        <div class="diff__card tilt-card" data-animate="fade-up" data-delay="160">
-          <div class="diff__card-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#E1AF65" opacity=".1"/><circle cx="20" cy="20" r="8" stroke="#E1AF65" stroke-width="2"/><path d="M20 15v5l3 2" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/><path d="M28 12l2-2M12 28l-2 2" stroke="#E1AF65" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Horários sempre corretos</h3>
-          <p>Horários sempre sincronizados, mesmo que seus clientes estejam em cidades diferentes.</p>
-        </div>
-        <div class="diff__card tilt-card" data-animate="fade-up" data-delay="240">
-          <div class="diff__card-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#E1AF65" opacity=".1"/><path d="M14 28V16l6-4 6 4v12" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="22" width="6" height="6" stroke="#E1AF65" stroke-width="1.5"/></svg>
-          </div>
-          <h3>Auditoria completa</h3>
-          <p>Segurança total nas alterações importantes. Tudo é registrado para sua tranquilidade.</p>
-        </div>
-        <div class="diff__card tilt-card" data-animate="fade-up" data-delay="320">
-          <div class="diff__card-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="#E1AF65" opacity=".1"/><path d="M15 25l3-3 2 2 5-5" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="8" stroke="#E1AF65" stroke-width="2"/></svg>
-          </div>
-          <h3>Configuração guiada</h3>
-          <p>Passo a passo na primeira vez que você usar. Sem tutorial complicado, sem dúvida.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="glow-line" />
-
-  <!-- ========== SEGURANÇA ========== -->
-  <section class="section" id="seguranca">
-    <div class="container">
-      <div class="security__inner" data-animate="fade-up">
-        <div class="security__content">
-          <span class="section__badge">Segurança</span>
-          <h2 class="section__title section__title--left">Sua barbearia protegida.</h2>
-          <p class="security__text">A segurança dos dados da sua barbearia é prioridade. O sistema foi construído com camadas de proteção para que você e seus clientes tenham total tranquilidade.</p>
-          <div class="security__items">
-            <div class="security__item">
-              <div class="security__item-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5.5-3.8 10.7-8 12-4.2-1.3-8-6.5-8-12V6l8-4z" stroke="#E1AF65" stroke-width="2"/></svg>
-              </div>
-              <div>
-                <strong>Dados isolados por barbearia</strong>
-                <span>Nenhuma barbearia acessa informações de outra. Isolamento completo.</span>
-              </div>
-            </div>
-            <div class="security__item">
-              <div class="security__item-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#E1AF65" stroke-width="2"/><path d="M8 11V7a4 4 0 018 0v4" stroke="#E1AF65" stroke-width="2"/></svg>
-              </div>
-              <div>
-                <strong>Proteção contra acesso indevido</strong>
-                <span>Autenticação segura e controle de permissões por perfil.</span>
-              </div>
-            </div>
-            <div class="security__item">
-              <div class="security__item-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 11-16 0 8 8 0 0116 0z" stroke="#E1AF65" stroke-width="2"/></svg>
-              </div>
-              <div>
-                <strong>Conformidade com LGPD</strong>
-                <span>Tratamento responsável dos dados pessoais dos seus clientes.</span>
-              </div>
-            </div>
-            <div class="security__item">
-              <div class="security__item-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="#E1AF65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div>
-                <strong>Logout automático por segurança</strong>
-                <span>Sessões expiram automaticamente para proteger seu acesso.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="security__visual">
-          <div class="security__orbit">
-            <!-- Outer ring -->
-            <div class="security__ring security__ring--outer">
-              <div class="security__ring-dot" style="--angle: 0deg">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="9" width="14" height="9" rx="2" stroke="#E1AF65" stroke-width="1.5"/><path d="M6 9V6a4 4 0 018 0v3" stroke="#E1AF65" stroke-width="1.5"/></svg>
-              </div>
-              <div class="security__ring-dot" style="--angle: 72deg">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l6 3v4c0 4.2-2.7 8-6 9-3.3-1-6-4.8-6-9V5l6-3z" stroke="#E1AF65" stroke-width="1.5"/></svg>
-              </div>
-              <div class="security__ring-dot" style="--angle: 144deg">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 10l2 2 4-4" stroke="#E1AF65" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="10" r="7" stroke="#E1AF65" stroke-width="1.5"/></svg>
-              </div>
-              <div class="security__ring-dot" style="--angle: 216deg">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v4l3 2" stroke="#E1AF65" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="7" stroke="#E1AF65" stroke-width="1.5"/></svg>
-              </div>
-              <div class="security__ring-dot" style="--angle: 288deg">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6 10h8M10 6v8" stroke="#E1AF65" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="7" stroke="#E1AF65" stroke-width="1.5"/></svg>
-              </div>
-            </div>
-            <!-- Inner ring -->
-            <div class="security__ring security__ring--inner">
-              <div class="security__ring-particle" style="--angle: 30deg"></div>
-              <div class="security__ring-particle" style="--angle: 90deg"></div>
-              <div class="security__ring-particle" style="--angle: 150deg"></div>
-              <div class="security__ring-particle" style="--angle: 210deg"></div>
-              <div class="security__ring-particle" style="--angle: 270deg"></div>
-              <div class="security__ring-particle" style="--angle: 330deg"></div>
-            </div>
-            <!-- Glow backdrop -->
-            <div class="security__glow"></div>
-            <!-- Central shield -->
-            <div class="security__shield">
-              <svg width="160" height="186" viewBox="0 0 160 186" fill="none">
-                <!-- Shield body with fill -->
-                <path d="M80 8L148 38v48c0 42-29 78-68 88C41 164 12 128 12 86V38L80 8z" fill="url(#shieldFill)" stroke="url(#shieldStroke)" stroke-width="2.5"/>
-                <!-- Inner shield -->
-                <path d="M80 28L130 50v34c0 32-21 60-50 68-29-8-50-36-50-68V50L80 28z" fill="none" stroke="url(#shieldInner)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".4"/>
-                <!-- Checkmark -->
-                <path d="M52 92l18 18 38-38" stroke="#E1AF65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-                  <animate attributeName="stroke-dashoffset" from="80" to="0" dur="1.5s" fill="freeze" begin="0.5s"/>
-                  <animate attributeName="stroke-dasharray" from="0 80" to="80 0" dur="1.5s" fill="freeze" begin="0.5s"/>
-                </path>
-                <!-- Lock icon small -->
-                <rect x="67" y="130" width="26" height="18" rx="4" fill="none" stroke="#E1AF65" stroke-width="1.5" opacity=".5"/>
-                <path d="M73 130v-5a7 7 0 0114 0v5" fill="none" stroke="#E1AF65" stroke-width="1.5" opacity=".5"/>
-                <circle cx="80" cy="140" r="2" fill="#E1AF65" opacity=".5"/>
-                <defs>
-                  <linearGradient id="shieldFill" x1="12" y1="8" x2="148" y2="174">
-                    <stop stop-color="#E1AF65" stop-opacity=".08"/>
-                    <stop offset=".5" stop-color="#E1AF65" stop-opacity=".04"/>
-                    <stop offset="1" stop-color="#c8943e" stop-opacity=".01"/>
-                  </linearGradient>
-                  <linearGradient id="shieldStroke" x1="12" y1="8" x2="148" y2="174">
-                    <stop stop-color="#E1AF65" stop-opacity=".8"/>
-                    <stop offset="1" stop-color="#c8943e" stop-opacity=".3"/>
-                  </linearGradient>
-                  <linearGradient id="shieldInner" x1="30" y1="28" x2="130" y2="152">
-                    <stop stop-color="#E1AF65" stop-opacity=".6"/>
-                    <stop offset="1" stop-color="#c8943e" stop-opacity=".1"/>
-                  </linearGradient>
-                </defs>
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+      <div class="particles-container" id="heroParticles"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="hero__badge">Sistema profissional para barbearias</span>
+          <h1 class="hero__title">
+            Sua barbearia organizada.<br />
+            Seus horários sempre
+            <span class="text-gold text-gold-animated">preenchidos.</span>
+          </h1>
+          <p class="hero__subtitle">
+            Agendamento online profissional com controle total da sua equipe e
+            zero risco de horário duplicado.
+          </p>
+          <ul class="hero__bullets">
+            <li>
+              <svg class="icon-check" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".15" />
+                <path
+                  d="M6 10.5l2.5 2.5L14 8"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
               </svg>
-              <!-- Pulse rings -->
-              <div class="security__pulse security__pulse--1"></div>
-              <div class="security__pulse security__pulse--2"></div>
-              <div class="security__pulse security__pulse--3"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="glow-line" />
-
-  <!-- ========== PLANOS ========== -->
-  <section class="section section--dark" id="planos">
-    <div class="container">
-      <span class="section__badge" data-animate="fade-up">Plano</span>
-      <h2 class="section__title" data-animate="fade-up">Simples, direto e sem surpresa</h2>
-
-      <div class="pricing__grid pricing__grid--single">
-        <div class="pricing__card pricing__card--featured" data-animate="scale-up">
-          <div class="pricing__card-glow"></div>
-          <div class="pricing__card-header">
-            <h3>Plano Base</h3>
-            <p class="pricing__description">Tudo que sua barbearia precisa para se organizar de verdade.</p>
-          </div>
-          <div class="pricing__price">
-            <span class="pricing__currency">R$</span>
-            <span class="pricing__amount">69</span>
-            <span class="pricing__cents">,90</span>
-            <span class="pricing__period">/mês</span>
-          </div>
-          <ul class="pricing__features pricing__features--grid">
-            <li>
-              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15"/><path d="M5 9.5l2.5 2.5L13 7" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-              1 profissional incluso
+              Link exclusivo para agendamento
             </li>
             <li>
-              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15"/><path d="M5 9.5l2.5 2.5L13 7" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-              Agendamento online ilimitado
+              <svg class="icon-check" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".15" />
+                <path
+                  d="M6 10.5l2.5 2.5L14 8"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Controle completo de horários
             </li>
             <li>
-              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15"/><path d="M5 9.5l2.5 2.5L13 7" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-              Dashboard completo
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15"/><path d="M5 9.5l2.5 2.5L13 7" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-              Gestão de serviços
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15"/><path d="M5 9.5l2.5 2.5L13 7" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-              Notificações por e-mail
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15"/><path d="M5 9.5l2.5 2.5L13 7" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-              Branding personalizado
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15"/><path d="M5 9.5l2.5 2.5L13 7" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg class="icon-check" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".15" />
+                <path
+                  d="M6 10.5l2.5 2.5L14 8"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
               Gestão de profissionais
             </li>
             <li>
-              <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15"/><path d="M5 9.5l2.5 2.5L13 7" stroke="#E1AF65" stroke-width="2" stroke-linecap="round"/></svg>
-              Controle de horários
+              <svg class="icon-check" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".15" />
+                <path
+                  d="M6 10.5l2.5 2.5L14 8"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Notificações automáticas por e-mail
             </li>
           </ul>
-          <div class="pricing__addon-line">
-            + R$ 15/mês por profissional adicional
+          <div class="hero__actions">
+            <a href="#planos" class="btn btn--gold">Começar Agora</a>
+            <a href="#como-funciona" class="btn btn--outline"
+              >Ver Como Funciona</a
+            >
           </div>
-          <a href="#" class="btn btn--gold btn--full btn--lg">Começar Agora</a>
+        </div>
+        <div class="hero__visual">
+          <div class="mockup-wrapper">
+            <!-- Dashboard Mockup -->
+            <div class="mockup mockup--dashboard">
+              <div class="mockup__bar">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--yellow"></span>
+                <span class="dot dot--green"></span>
+                <span class="mockup__bar-title"
+                  >Dashboard — BarberConnect Pro</span
+                >
+              </div>
+              <div class="mockup__body">
+                <div class="mock-sidebar">
+                  <div class="mock-sidebar__logo"></div>
+                  <div class="mock-sidebar__item active"></div>
+                  <div class="mock-sidebar__item"></div>
+                  <div class="mock-sidebar__item"></div>
+                  <div class="mock-sidebar__item"></div>
+                  <div class="mock-sidebar__item"></div>
+                </div>
+                <div class="mock-content">
+                  <div class="mock-stats">
+                    <div class="mock-stat">
+                      <div class="mock-stat__number">127</div>
+                      <div class="mock-stat__label">Agendamentos</div>
+                    </div>
+                    <div class="mock-stat">
+                      <div class="mock-stat__number">R$ 4.800</div>
+                      <div class="mock-stat__label">Faturamento</div>
+                    </div>
+                    <div class="mock-stat">
+                      <div class="mock-stat__number">94%</div>
+                      <div class="mock-stat__label">Confirmados</div>
+                    </div>
+                  </div>
+                  <div class="mock-chart">
+                    <div class="mock-chart__bars">
+                      <div class="mock-chart__bar" style="height: 45%"></div>
+                      <div class="mock-chart__bar" style="height: 65%"></div>
+                      <div class="mock-chart__bar" style="height: 80%"></div>
+                      <div class="mock-chart__bar" style="height: 55%"></div>
+                      <div class="mock-chart__bar" style="height: 90%"></div>
+                      <div class="mock-chart__bar" style="height: 70%"></div>
+                      <div class="mock-chart__bar" style="height: 60%"></div>
+                    </div>
+                  </div>
+                  <div class="mock-table">
+                    <div class="mock-table__row header">
+                      <span>Cliente</span><span>Serviço</span
+                      ><span>Horário</span><span>Status</span>
+                    </div>
+                    <div class="mock-table__row">
+                      <span class="mock-avatar"></span
+                      ><span class="mock-line w60"></span
+                      ><span class="mock-line w40"></span
+                      ><span class="mock-badge confirmed">Confirmado</span>
+                    </div>
+                    <div class="mock-table__row">
+                      <span class="mock-avatar"></span
+                      ><span class="mock-line w50"></span
+                      ><span class="mock-line w40"></span
+                      ><span class="mock-badge confirmed">Confirmado</span>
+                    </div>
+                    <div class="mock-table__row">
+                      <span class="mock-avatar"></span
+                      ><span class="mock-line w70"></span
+                      ><span class="mock-line w40"></span
+                      ><span class="mock-badge pending">Pendente</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Booking Mockup -->
+            <div class="mockup mockup--booking">
+              <div class="mockup__bar">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--yellow"></span>
+                <span class="dot dot--green"></span>
+                <span class="mockup__bar-title">Agendamento Online</span>
+              </div>
+              <div class="mockup__body mockup__body--booking">
+                <div class="mock-booking-header">
+                  <div class="mock-booking-logo"></div>
+                  <div class="mock-booking-title">Barbearia Premium</div>
+                </div>
+                <div class="mock-booking-service">
+                  <div class="mock-booking-label">Serviço</div>
+                  <div class="mock-booking-option selected">
+                    <span class="mock-icon">✂</span>
+                    <span>Corte + Barba</span>
+                    <span class="mock-price">R$ 60</span>
+                  </div>
+                </div>
+                <div class="mock-booking-pro">
+                  <div class="mock-booking-label">Profissional</div>
+                  <div class="mock-booking-avatars">
+                    <div class="mock-pro-avatar selected"></div>
+                    <div class="mock-pro-avatar"></div>
+                    <div class="mock-pro-avatar"></div>
+                  </div>
+                </div>
+                <div class="mock-booking-time">
+                  <div class="mock-booking-label">Horário</div>
+                  <div class="mock-booking-slots">
+                    <span class="mock-slot">09:00</span>
+                    <span class="mock-slot selected">10:30</span>
+                    <span class="mock-slot">14:00</span>
+                    <span class="mock-slot">16:00</span>
+                  </div>
+                </div>
+                <div class="mock-booking-btn">Confirmar Agendamento</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+      <div class="hero__bg-glow"></div>
+    </section>
 
-    </div>
-  </section>
+    <hr class="glow-line" />
 
-  <hr class="glow-line" />
-
-  <!-- ========== FAQ ========== -->
-  <section class="section" id="faq">
-    <div class="container container--narrow">
-      <span class="section__badge" data-animate="fade-up">Dúvidas</span>
-      <h2 class="section__title" data-animate="fade-up">Perguntas Frequentes</h2>
-
-      <div class="faq__list" data-animate="fade-up">
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>Preciso instalar algo?</span>
-            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq__answer">
-            <p>Não. O BarberConnect Pro funciona 100% no navegador. Basta acessar pelo computador ou celular, sem precisar baixar ou instalar nada.</p>
+    <!-- ========== PROBLEMA ========== -->
+    <section class="section section--dark" id="problema">
+      <div class="container">
+        <div class="problem__inner" data-animate="fade-up">
+          <div class="problem__icon">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="28" fill="#E1AF65" opacity=".1" />
+              <path
+                d="M28 18v12M28 36h.02"
+                stroke="#E1AF65"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
           </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>Funciona no celular?</span>
-            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq__answer">
-            <p>Sim. O sistema é totalmente responsivo. Tanto o painel administrativo quanto a página de agendamento funcionam perfeitamente em qualquer dispositivo.</p>
+          <h2 class="section__title">Você ainda agenda pelo WhatsApp?</h2>
+          <div class="problem__grid" data-stagger>
+            <div class="problem__card tilt-card">
+              <div class="problem__card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 8v4l3 3"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+              <h3>Mensagens fora de horário</h3>
+              <p>
+                Clientes mandando mensagem às 23h pedindo horário. Você responde
+                no dia seguinte e já perdeu o cliente.
+              </p>
+            </div>
+            <div class="problem__card tilt-card">
+              <div class="problem__card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M8 7V3m8 4V3M3 11h18M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M12 15l-1-1m0 0l1-1m-1 1h4"
+                    stroke="#E1AF65"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>Horários duplicados</h3>
+              <p>
+                Dois clientes marcados no mesmo horário. Um vai embora frustrado
+                e nunca mais volta.
+              </p>
+            </div>
+            <div class="problem__card tilt-card">
+              <div class="problem__card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>Esquecimento de clientes</h3>
+              <p>
+                Sem lembrete, o cliente esquece. Cadeira vazia, faturamento
+                perdido.
+              </p>
+            </div>
+            <div class="problem__card tilt-card">
+              <div class="problem__card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 4h16v16H4zM9 9l6 6M15 9l-6 6"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>Confusão na agenda</h3>
+              <p>
+                Caderno, celular, memória... Informação espalhada gera erro e
+                retrabalho.
+              </p>
+            </div>
+            <div class="problem__card tilt-card">
+              <div class="problem__card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>Perda de faturamento</h3>
+              <p>
+                Cada horário vago é dinheiro perdido. Sem sistema, você não sabe
+                quantos clientes deixou escapar.
+              </p>
+            </div>
           </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>Posso cancelar quando quiser?</span>
-            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq__answer">
-            <p>Sim. Não existe fidelidade ou multa. Você pode cancelar sua assinatura a qualquer momento diretamente pelo painel.</p>
-          </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>Meus dados ficam seguros?</span>
-            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq__answer">
-            <p>Sim. Cada barbearia tem seus dados completamente isolados. Utilizamos criptografia e seguimos as diretrizes da LGPD para garantir a proteção das informações.</p>
-          </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>Posso ter mais de um barbeiro?</span>
-            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq__answer">
-            <p>Sim. O plano inclui 1 profissional e você pode adicionar quantos precisar por R$ 15/mês cada. Cada um terá seu próprio painel e agenda.</p>
-          </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>Como funciona o cancelamento do cliente?</span>
-            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq__answer">
-            <p>O cliente pode cancelar ou reagendar diretamente pela página de agendamento, sem precisar entrar em contato. O horário volta automaticamente para a agenda.</p>
-          </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>É difícil configurar?</span>
-            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq__answer">
-            <p>Não. O sistema possui um passo a passo guiado na primeira utilização. Em poucos minutos sua barbearia estará pronta para receber agendamentos.</p>
-          </div>
-        </div>
-
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">
-            <span>Recebo algum aviso quando um cliente agenda?</span>
-            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq__answer">
-            <p>Sim. Tanto o dono da barbearia quanto o barbeiro responsável recebem notificação por e-mail sempre que um novo agendamento é criado, alterado ou cancelado.</p>
-          </div>
+          <p class="problem__conclusion">
+            Barbearia profissional precisa de
+            <strong>sistema profissional.</strong>
+          </p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <hr class="glow-line" />
+    <hr class="glow-line" />
 
-  <!-- ========== CTA FINAL ========== -->
-  <section class="cta-final" id="cta-final">
-    <div class="cta-final__bg"></div>
-    <div class="container cta-final__inner" data-animate="fade-up">
-      <h2 class="cta-final__title">Pronto para profissionalizar<br />sua barbearia?</h2>
-      <p class="cta-final__text">Comece agora e veja a diferença que um sistema profissional faz na organização, no faturamento e na experiência dos seus clientes.</p>
-      <a href="#planos" class="btn btn--gold btn--lg">Começar Agora</a>
-    </div>
-  </section>
-
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="footer__top-glow"></div>
-    <div class="container">
-
-      <div class="footer__main">
-
-        <!-- Coluna Brand -->
-        <div class="footer__brand">
-          <a href="#" class="footer__logo">
-            <span class="logo-icon">
-              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-                <rect width="32" height="32" rx="8" fill="url(#footerLogoGrad)"/>
-                <path d="M10 8v16M14 8c3 0 5 1.5 5 4s-2 4-5 4M14 16c4 0 6 1.5 6 4s-2.5 4-6 4" stroke="#00030C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <defs><linearGradient id="footerLogoGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#E1AF65"/><stop offset="1" stop-color="#c8943e"/></linearGradient></defs>
+    <!-- ========== COMO FUNCIONA ========== -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <span class="section__badge" data-animate="fade-up">Solução</span>
+        <h2 class="section__title" data-animate="fade-up">
+          Como o BarberConnect Pro resolve isso
+        </h2>
+        <div class="solution__grid">
+          <div
+            class="solution__card tilt-card"
+            data-animate="fade-up"
+            data-delay="0"
+          >
+            <div class="solution__card-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <rect
+                  width="48"
+                  height="48"
+                  rx="12"
+                  fill="#E1AF65"
+                  opacity=".1"
+                />
+                <path
+                  d="M16 20h16M16 26h10M24 14a10 10 0 110 20 10 10 0 010-20z"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
               </svg>
-            </span>
-            <span class="logo-text logo-text--sm">BarberConnect <span class="logo-highlight">Pro</span></span>
-          </a>
-          <p class="footer__tagline">Sistema profissional de agendamento online para barbearias. Simples de usar, completo de verdade.</p>
-          <div class="footer__socials">
-            <a href="#" class="footer__social" aria-label="Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-            </a>
-            <a href="#" class="footer__social" aria-label="WhatsApp">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-            </a>
-            <a href="#" class="footer__social" aria-label="LinkedIn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
+            </div>
+            <h3>Agendamento Online 24h</h3>
+            <p>
+              Seu cliente agenda sozinho, a qualquer momento, pelo link
+              exclusivo da sua barbearia. Sem espera, sem mensagem, sem
+              complicação.
+            </p>
+          </div>
+          <div
+            class="solution__card tilt-card"
+            data-animate="fade-up"
+            data-delay="100"
+          >
+            <div class="solution__card-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <rect
+                  width="48"
+                  height="48"
+                  rx="12"
+                  fill="#E1AF65"
+                  opacity=".1"
+                />
+                <path
+                  d="M17 24l4 4 8-8"
+                  stroke="#E1AF65"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="12"
+                  y="14"
+                  width="24"
+                  height="22"
+                  rx="3"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path
+                  d="M20 10v6M28 10v6"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Controle Inteligente de Horários</h3>
+            <p>
+              O sistema impede automaticamente que dois clientes marquem o mesmo
+              horário. Acabou a confusão e o constrangimento.
+            </p>
+          </div>
+          <div
+            class="solution__card tilt-card"
+            data-animate="fade-up"
+            data-delay="200"
+          >
+            <div class="solution__card-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <rect
+                  width="48"
+                  height="48"
+                  rx="12"
+                  fill="#E1AF65"
+                  opacity=".1"
+                />
+                <circle
+                  cx="20"
+                  cy="20"
+                  r="5"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <circle
+                  cx="30"
+                  cy="22"
+                  r="4"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path
+                  d="M12 36c0-4 4-7 8-7s8 3 8 7M26 34c0-3 2.5-5.5 5-5.5s5 2.5 5 5.5"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Gestão Completa da Equipe</h3>
+            <p>
+              Cada barbeiro com seus próprios horários, serviços e painel.
+              Organização total sem dor de cabeça.
+            </p>
           </div>
         </div>
-
-        <!-- Colunas de Navegação -->
-        <div class="footer__nav">
-          <div class="footer__col">
-            <h4>Produto</h4>
-            <ul>
-              <li><a href="#como-funciona">Como Funciona</a></li>
-              <li><a href="#recursos">Recursos</a></li>
-              <li><a href="#diferenciais">Diferenciais</a></li>
-              <li><a href="#planos">Planos</a></li>
-            </ul>
-          </div>
-          <div class="footer__col">
-            <h4>Suporte</h4>
-            <ul>
-              <li><a href="#faq">FAQ</a></li>
-              <li><a href="mailto:contato@barberconnectpro.com.br">Contato</a></li>
-              <li><a href="#">Central de Ajuda</a></li>
-            </ul>
-          </div>
-          <div class="footer__col">
-            <h4>Legal</h4>
-            <ul>
-              <li><a href="#">Termos de Uso</a></li>
-              <li><a href="#">Privacidade</a></li>
-              <li><a href="#">Cookies</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Coluna Contato / CTA -->
-        <div class="footer__contact">
-          <h4>Fale com a gente</h4>
-          <p>Tem dúvida ou quer saber mais? Nossa equipe responde em até 24h.</p>
-          <a href="mailto:contato@barberconnectpro.com.br" class="footer__email">
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2 7l8 5 8-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            contato@barberconnectpro.com.br
-          </a>
-          <a href="#planos" class="btn btn--gold btn--sm footer__cta-btn">Começar Agora</a>
-        </div>
-
       </div>
+    </section>
 
-      <div class="footer__divider"></div>
+    <hr class="glow-line" />
 
-      <div class="footer__bottom">
-        <p>&copy; 2026 BarberConnect Pro. Todos os direitos reservados.</p>
-        <p class="footer__love">Feito com dedicação para barbearias brasileiras 🇧🇷</p>
+    <!-- ========== FLUXO DE AGENDAMENTO ========== -->
+    <section class="section section--dark" id="fluxo">
+      <div class="container">
+        <span class="section__badge" data-animate="fade-up"
+          >Experiência do cliente</span
+        >
+        <h2 class="section__title" data-animate="fade-up">
+          Agendamento simples em 6 passos
+        </h2>
+        <p class="section__subtitle" data-animate="fade-up">
+          Veja como é fácil para seu cliente marcar um horário.
+        </p>
+        <div class="flow__grid">
+          <div class="flow__step" data-animate="fade-up" data-delay="0">
+            <div class="flow__number">1</div>
+            <div class="flow__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path
+                  d="M8 8h16v16H8z"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M12 14h4M12 18h8"
+                  stroke="#E1AF65"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Escolha do Serviço</h3>
+            <p>
+              O cliente seleciona o que precisa: corte, barba, combo ou qualquer
+              serviço que você cadastrar.
+            </p>
+          </div>
+          <div class="flow__step" data-animate="fade-up" data-delay="80">
+            <div class="flow__number">2</div>
+            <div class="flow__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <circle
+                  cx="16"
+                  cy="13"
+                  r="5"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path
+                  d="M8 27c0-4.4 3.6-8 8-8s8 3.6 8 8"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Escolha do Profissional</h3>
+            <p>
+              Mostra os barbeiros disponíveis para aquele serviço, com nome e
+              foto.
+            </p>
+          </div>
+          <div class="flow__step" data-animate="fade-up" data-delay="160">
+            <div class="flow__number">3</div>
+            <div class="flow__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <rect
+                  x="6"
+                  y="8"
+                  width="20"
+                  height="18"
+                  rx="3"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path
+                  d="M6 14h20M11 5v5M21 5v5"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Seleção de Data</h3>
+            <p>Calendário claro mostrando os dias com disponibilidade.</p>
+          </div>
+          <div class="flow__step" data-animate="fade-up" data-delay="240">
+            <div class="flow__number">4</div>
+            <div class="flow__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <circle
+                  cx="16"
+                  cy="16"
+                  r="10"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path
+                  d="M16 10v6l4 2"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Seleção de Horário</h3>
+            <p>
+              Apenas horários realmente disponíveis são exibidos. Sem conflito.
+            </p>
+          </div>
+          <div class="flow__step" data-animate="fade-up" data-delay="320">
+            <div class="flow__number">5</div>
+            <div class="flow__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <rect
+                  x="8"
+                  y="6"
+                  width="16"
+                  height="20"
+                  rx="3"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path
+                  d="M12 12h8M12 16h8M12 20h5"
+                  stroke="#E1AF65"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Dados do Cliente</h3>
+            <p>Nome, telefone e e-mail. Rápido e sem cadastro complicado.</p>
+          </div>
+          <div class="flow__step" data-animate="fade-up" data-delay="400">
+            <div class="flow__number">6</div>
+            <div class="flow__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <circle
+                  cx="16"
+                  cy="16"
+                  r="10"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path
+                  d="M11 16l3 3 7-7"
+                  stroke="#E1AF65"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Confirmação</h3>
+            <p>
+              Agendamento confirmado na hora. Cliente e barbeiro recebem
+              notificação por e-mail.
+            </p>
+          </div>
+        </div>
       </div>
+    </section>
 
-    </div>
-  </footer>
+    <hr class="glow-line" />
 
-  <script src="scripts.js"></script>
-</body>
+    <!-- ========== RECURSOS ========== -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <span class="section__badge" data-animate="fade-up">Recursos</span>
+        <h2 class="section__title" data-animate="fade-up">
+          Tudo que você precisa em um só lugar
+        </h2>
+
+        <!-- Dono -->
+        <div class="features__block" data-animate="fade-up">
+          <div class="features__block-header">
+            <div class="features__block-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect
+                  x="3"
+                  y="5"
+                  width="22"
+                  height="18"
+                  rx="3"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path d="M3 11h22" stroke="#E1AF65" stroke-width="2" />
+                <circle cx="8" cy="17" r="1.5" fill="#E1AF65" />
+              </svg>
+            </div>
+            <h3>Para o Dono da Barbearia</h3>
+          </div>
+          <div class="features__list" data-stagger>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Dashboard com métricas</strong
+                ><span
+                  >Agendamentos, faturamento e desempenho em uma visão
+                  clara.</span
+                >
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Gestão de serviços</strong
+                ><span
+                  >Cadastre, edite e organize todos os serviços da
+                  barbearia.</span
+                >
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Gestão de profissionais</strong
+                ><span
+                  >Adicione barbeiros, defina especialidades e atribua
+                  serviços.</span
+                >
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Controle de horários</strong
+                ><span
+                  >Defina horários de funcionamento e intervalos por dia.</span
+                >
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Férias e ausências</strong
+                ><span
+                  >Bloqueie datas e o sistema remove automaticamente a
+                  disponibilidade.</span
+                >
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Branding personalizado</strong
+                ><span
+                  >Logo, cores e informações da sua barbearia na página de
+                  agendamento.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barbeiro -->
+        <div class="features__block" data-animate="fade-up">
+          <div class="features__block-header">
+            <div class="features__block-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle
+                  cx="14"
+                  cy="10"
+                  r="5"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path
+                  d="M6 25c0-4.4 3.6-8 8-8s8 3.6 8 8"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Para o Barbeiro</h3>
+          </div>
+          <div class="features__list" data-stagger>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Dashboard individual</strong
+                ><span
+                  >Cada profissional vê apenas seus próprios agendamentos.</span
+                >
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Confirmação de agendamentos</strong
+                ><span
+                  >Confirme ou recuse solicitações diretamente pelo
+                  painel.</span
+                >
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Perfil profissional personalizado</strong
+                ><span
+                  >Foto, bio e especialidades visíveis para o cliente.</span
+                >
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Visualização de horários</strong
+                ><span
+                  >Calendário completo com visão diária, semanal ou
+                  mensal.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cliente -->
+        <div class="features__block" data-animate="fade-up">
+          <div class="features__block-header">
+            <div class="features__block-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M14 3l3 6 6.5 1-4.7 4.6 1.1 6.5L14 18l-5.9 3.1 1.1-6.5L4.5 10l6.5-1z"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Para o Cliente</h3>
+          </div>
+          <div class="features__list" data-stagger>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Link exclusivo</strong
+                ><span
+                  >Acesso direto à página de agendamento da barbearia.</span
+                >
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Cancelamento online</strong
+                ><span>Cancele sem precisar ligar ou mandar mensagem.</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Reagendamento</strong
+                ><span>Precisa mudar o horário? É só acessar e alterar.</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item__icon">
+                <svg width="20" height="20" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="10" fill="#E1AF65" opacity=".12" />
+                  <path
+                    d="M6 10.5l2.5 2.5L14 8"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Interface simples e rápida</strong
+                ><span
+                  >Design intuitivo que funciona bem no celular e no
+                  computador.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="glow-line" />
+
+    <!-- ========== DIFERENCIAIS ========== -->
+    <section class="section section--dark" id="diferenciais">
+      <div class="container">
+        <span class="section__badge" data-animate="fade-up">Diferenciais</span>
+        <h2 class="section__title" data-animate="fade-up">
+          Por que somos diferentes?
+        </h2>
+        <div class="diff__grid" data-stagger>
+          <div
+            class="diff__card tilt-card"
+            data-animate="fade-up"
+            data-delay="0"
+          >
+            <div class="diff__card-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect
+                  width="40"
+                  height="40"
+                  rx="10"
+                  fill="#E1AF65"
+                  opacity=".1"
+                />
+                <path
+                  d="M14 20l4 4 8-8"
+                  stroke="#E1AF65"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Anti-overbooking</h3>
+            <p>
+              Nunca mais dois clientes no mesmo horário. O sistema garante que
+              cada vaga seja única.
+            </p>
+          </div>
+          <div
+            class="diff__card tilt-card"
+            data-animate="fade-up"
+            data-delay="80"
+          >
+            <div class="diff__card-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect
+                  width="40"
+                  height="40"
+                  rx="10"
+                  fill="#E1AF65"
+                  opacity=".1"
+                />
+                <path d="M13 14h14v12H13z" stroke="#E1AF65" stroke-width="2" />
+                <path
+                  d="M20 14v12M13 20h14"
+                  stroke="#E1AF65"
+                  stroke-width="1.5"
+                  stroke-dasharray="2 2"
+                />
+              </svg>
+            </div>
+            <h3>Ambiente exclusivo</h3>
+            <p>
+              Cada barbearia tem seu próprio ambiente seguro. Seus dados são só
+              seus.
+            </p>
+          </div>
+          <div
+            class="diff__card tilt-card"
+            data-animate="fade-up"
+            data-delay="160"
+          >
+            <div class="diff__card-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect
+                  width="40"
+                  height="40"
+                  rx="10"
+                  fill="#E1AF65"
+                  opacity=".1"
+                />
+                <circle
+                  cx="20"
+                  cy="20"
+                  r="8"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+                <path
+                  d="M20 15v5l3 2"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M28 12l2-2M12 28l-2 2"
+                  stroke="#E1AF65"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Horários sempre corretos</h3>
+            <p>
+              Horários sempre sincronizados, mesmo que seus clientes estejam em
+              cidades diferentes.
+            </p>
+          </div>
+          <div
+            class="diff__card tilt-card"
+            data-animate="fade-up"
+            data-delay="240"
+          >
+            <div class="diff__card-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect
+                  width="40"
+                  height="40"
+                  rx="10"
+                  fill="#E1AF65"
+                  opacity=".1"
+                />
+                <path
+                  d="M14 28V16l6-4 6 4v12"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="17"
+                  y="22"
+                  width="6"
+                  height="6"
+                  stroke="#E1AF65"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <h3>Auditoria completa</h3>
+            <p>
+              Segurança total nas alterações importantes. Tudo é registrado para
+              sua tranquilidade.
+            </p>
+          </div>
+          <div
+            class="diff__card tilt-card"
+            data-animate="fade-up"
+            data-delay="320"
+          >
+            <div class="diff__card-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect
+                  width="40"
+                  height="40"
+                  rx="10"
+                  fill="#E1AF65"
+                  opacity=".1"
+                />
+                <path
+                  d="M15 25l3-3 2 2 5-5"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="20"
+                  cy="20"
+                  r="8"
+                  stroke="#E1AF65"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <h3>Configuração guiada</h3>
+            <p>
+              Passo a passo na primeira vez que você usar. Sem tutorial
+              complicado, sem dúvida.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="glow-line" />
+
+    <!-- ========== SEGURANÇA ========== -->
+    <section class="section" id="seguranca">
+      <div class="container">
+        <div class="security__inner" data-animate="fade-up">
+          <div class="security__content">
+            <span class="section__badge">Segurança</span>
+            <h2 class="section__title section__title--left">
+              Sua barbearia protegida.
+            </h2>
+            <p class="security__text">
+              A segurança dos dados da sua barbearia é prioridade. O sistema foi
+              construído com camadas de proteção para que você e seus clientes
+              tenham total tranquilidade.
+            </p>
+            <div class="security__items">
+              <div class="security__item">
+                <div class="security__item-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 2l8 4v6c0 5.5-3.8 10.7-8 12-4.2-1.3-8-6.5-8-12V6l8-4z"
+                      stroke="#E1AF65"
+                      stroke-width="2"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Dados isolados por barbearia</strong>
+                  <span
+                    >Nenhuma barbearia acessa informações de outra. Isolamento
+                    completo.</span
+                  >
+                </div>
+              </div>
+              <div class="security__item">
+                <div class="security__item-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect
+                      x="5"
+                      y="11"
+                      width="14"
+                      height="10"
+                      rx="2"
+                      stroke="#E1AF65"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M8 11V7a4 4 0 018 0v4"
+                      stroke="#E1AF65"
+                      stroke-width="2"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Proteção contra acesso indevido</strong>
+                  <span
+                    >Autenticação segura e controle de permissões por
+                    perfil.</span
+                  >
+                </div>
+              </div>
+              <div class="security__item">
+                <div class="security__item-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M9 12l2 2 4-4"
+                      stroke="#E1AF65"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M20 12a8 8 0 11-16 0 8 8 0 0116 0z"
+                      stroke="#E1AF65"
+                      stroke-width="2"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Conformidade com LGPD</strong>
+                  <span
+                    >Tratamento responsável dos dados pessoais dos seus
+                    clientes.</span
+                  >
+                </div>
+              </div>
+              <div class="security__item">
+                <div class="security__item-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
+                      stroke="#E1AF65"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Logout automático por segurança</strong>
+                  <span
+                    >Sessões expiram automaticamente para proteger seu
+                    acesso.</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="security__visual">
+            <div class="security__orbit">
+              <!-- Outer ring -->
+              <div class="security__ring security__ring--outer">
+                <div class="security__ring-dot" style="--angle: 0deg">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect
+                      x="3"
+                      y="9"
+                      width="14"
+                      height="9"
+                      rx="2"
+                      stroke="#E1AF65"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M6 9V6a4 4 0 018 0v3"
+                      stroke="#E1AF65"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                </div>
+                <div class="security__ring-dot" style="--angle: 72deg">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 2l6 3v4c0 4.2-2.7 8-6 9-3.3-1-6-4.8-6-9V5l6-3z"
+                      stroke="#E1AF65"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                </div>
+                <div class="security__ring-dot" style="--angle: 144deg">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M7 10l2 2 4-4"
+                      stroke="#E1AF65"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="7"
+                      stroke="#E1AF65"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                </div>
+                <div class="security__ring-dot" style="--angle: 216deg">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4v4l3 2"
+                      stroke="#E1AF65"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="7"
+                      stroke="#E1AF65"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                </div>
+                <div class="security__ring-dot" style="--angle: 288deg">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M6 10h8M10 6v8"
+                      stroke="#E1AF65"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="7"
+                      stroke="#E1AF65"
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <!-- Inner ring -->
+              <div class="security__ring security__ring--inner">
+                <div
+                  class="security__ring-particle"
+                  style="--angle: 30deg"
+                ></div>
+                <div
+                  class="security__ring-particle"
+                  style="--angle: 90deg"
+                ></div>
+                <div
+                  class="security__ring-particle"
+                  style="--angle: 150deg"
+                ></div>
+                <div
+                  class="security__ring-particle"
+                  style="--angle: 210deg"
+                ></div>
+                <div
+                  class="security__ring-particle"
+                  style="--angle: 270deg"
+                ></div>
+                <div
+                  class="security__ring-particle"
+                  style="--angle: 330deg"
+                ></div>
+              </div>
+              <!-- Glow backdrop -->
+              <div class="security__glow"></div>
+              <!-- Central shield -->
+              <div class="security__shield">
+                <svg width="160" height="186" viewBox="0 0 160 186" fill="none">
+                  <!-- Shield body with fill -->
+                  <path
+                    d="M80 8L148 38v48c0 42-29 78-68 88C41 164 12 128 12 86V38L80 8z"
+                    fill="url(#shieldFill)"
+                    stroke="url(#shieldStroke)"
+                    stroke-width="2.5"
+                  />
+                  <!-- Inner shield -->
+                  <path
+                    d="M80 28L130 50v34c0 32-21 60-50 68-29-8-50-36-50-68V50L80 28z"
+                    fill="none"
+                    stroke="url(#shieldInner)"
+                    stroke-width="1.2"
+                    stroke-dasharray="4 3"
+                    opacity=".4"
+                  />
+                  <!-- Checkmark -->
+                  <path
+                    d="M52 92l18 18 38-38"
+                    stroke="#E1AF65"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <animate
+                      attributeName="stroke-dashoffset"
+                      from="80"
+                      to="0"
+                      dur="1.5s"
+                      fill="freeze"
+                      begin="0.5s"
+                    />
+                    <animate
+                      attributeName="stroke-dasharray"
+                      from="0 80"
+                      to="80 0"
+                      dur="1.5s"
+                      fill="freeze"
+                      begin="0.5s"
+                    />
+                  </path>
+                  <!-- Lock icon small -->
+                  <rect
+                    x="67"
+                    y="130"
+                    width="26"
+                    height="18"
+                    rx="4"
+                    fill="none"
+                    stroke="#E1AF65"
+                    stroke-width="1.5"
+                    opacity=".5"
+                  />
+                  <path
+                    d="M73 130v-5a7 7 0 0114 0v5"
+                    fill="none"
+                    stroke="#E1AF65"
+                    stroke-width="1.5"
+                    opacity=".5"
+                  />
+                  <circle cx="80" cy="140" r="2" fill="#E1AF65" opacity=".5" />
+                  <defs>
+                    <linearGradient
+                      id="shieldFill"
+                      x1="12"
+                      y1="8"
+                      x2="148"
+                      y2="174"
+                    >
+                      <stop stop-color="#E1AF65" stop-opacity=".08" />
+                      <stop
+                        offset=".5"
+                        stop-color="#E1AF65"
+                        stop-opacity=".04"
+                      />
+                      <stop
+                        offset="1"
+                        stop-color="#c8943e"
+                        stop-opacity=".01"
+                      />
+                    </linearGradient>
+                    <linearGradient
+                      id="shieldStroke"
+                      x1="12"
+                      y1="8"
+                      x2="148"
+                      y2="174"
+                    >
+                      <stop stop-color="#E1AF65" stop-opacity=".8" />
+                      <stop offset="1" stop-color="#c8943e" stop-opacity=".3" />
+                    </linearGradient>
+                    <linearGradient
+                      id="shieldInner"
+                      x1="30"
+                      y1="28"
+                      x2="130"
+                      y2="152"
+                    >
+                      <stop stop-color="#E1AF65" stop-opacity=".6" />
+                      <stop offset="1" stop-color="#c8943e" stop-opacity=".1" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <!-- Pulse rings -->
+                <div class="security__pulse security__pulse--1"></div>
+                <div class="security__pulse security__pulse--2"></div>
+                <div class="security__pulse security__pulse--3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="glow-line" />
+
+    <!-- ========== PLANOS ========== -->
+    <section class="section section--dark" id="planos">
+      <div class="container">
+        <span class="section__badge" data-animate="fade-up">Plano</span>
+        <h2 class="section__title" data-animate="fade-up">
+          Simples, direto e sem surpresa
+        </h2>
+
+        <div class="pricing__grid pricing__grid--single">
+          <div
+            class="pricing__card pricing__card--featured"
+            data-animate="scale-up"
+          >
+            <div class="pricing__card-glow"></div>
+            <div class="pricing__card-header">
+              <h3>Plano Base</h3>
+              <p class="pricing__description">
+                Tudo que sua barbearia precisa para se organizar de verdade.
+              </p>
+            </div>
+            <div class="pricing__price">
+              <span class="pricing__currency">R$</span>
+              <span class="pricing__amount">69</span>
+              <span class="pricing__cents">,90</span>
+              <span class="pricing__period">/mês</span>
+            </div>
+            <ul class="pricing__features pricing__features--grid">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                  <circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15" />
+                  <path
+                    d="M5 9.5l2.5 2.5L13 7"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                1 profissional incluso
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                  <circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15" />
+                  <path
+                    d="M5 9.5l2.5 2.5L13 7"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Agendamento online ilimitado
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                  <circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15" />
+                  <path
+                    d="M5 9.5l2.5 2.5L13 7"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Dashboard completo
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                  <circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15" />
+                  <path
+                    d="M5 9.5l2.5 2.5L13 7"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Gestão de serviços
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                  <circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15" />
+                  <path
+                    d="M5 9.5l2.5 2.5L13 7"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Notificações por e-mail
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                  <circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15" />
+                  <path
+                    d="M5 9.5l2.5 2.5L13 7"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Branding personalizado
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                  <circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15" />
+                  <path
+                    d="M5 9.5l2.5 2.5L13 7"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Gestão de profissionais
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                  <circle cx="9" cy="9" r="9" fill="#E1AF65" opacity=".15" />
+                  <path
+                    d="M5 9.5l2.5 2.5L13 7"
+                    stroke="#E1AF65"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Controle de horários
+              </li>
+            </ul>
+            <div class="pricing__addon-line">
+              + R$ 15/mês por profissional adicional
+            </div>
+            <a href="#" class="btn btn--gold btn--full btn--lg"
+              >Começar Agora</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="glow-line" />
+
+    <!-- ========== FAQ ========== -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <span class="section__badge" data-animate="fade-up">Dúvidas</span>
+        <h2 class="section__title" data-animate="fade-up">
+          Perguntas Frequentes
+        </h2>
+
+        <div class="faq__list" data-animate="fade-up">
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>Preciso instalar algo?</span>
+              <svg
+                class="faq__chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M5 8l5 5 5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="faq__answer">
+              <p>
+                Não. O BarberConnect Pro funciona 100% no navegador. Basta
+                acessar pelo computador ou celular, sem precisar baixar ou
+                instalar nada.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>Funciona no celular?</span>
+              <svg
+                class="faq__chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M5 8l5 5 5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="faq__answer">
+              <p>
+                Sim. O sistema é totalmente responsivo. Tanto o painel
+                administrativo quanto a página de agendamento funcionam
+                perfeitamente em qualquer dispositivo.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>Posso cancelar quando quiser?</span>
+              <svg
+                class="faq__chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M5 8l5 5 5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="faq__answer">
+              <p>
+                Sim. Não existe fidelidade ou multa. Você pode cancelar sua
+                assinatura a qualquer momento diretamente pelo painel.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>Meus dados ficam seguros?</span>
+              <svg
+                class="faq__chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M5 8l5 5 5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="faq__answer">
+              <p>
+                Sim. Cada barbearia tem seus dados completamente isolados.
+                Utilizamos criptografia e seguimos as diretrizes da LGPD para
+                garantir a proteção das informações.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>Posso ter mais de um barbeiro?</span>
+              <svg
+                class="faq__chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M5 8l5 5 5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="faq__answer">
+              <p>
+                Sim. O plano inclui 1 profissional e você pode adicionar quantos
+                precisar por R$ 15/mês cada. Cada um terá seu próprio painel e
+                agenda.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>Como funciona o cancelamento do cliente?</span>
+              <svg
+                class="faq__chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M5 8l5 5 5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="faq__answer">
+              <p>
+                O cliente pode cancelar ou reagendar diretamente pela página de
+                agendamento, sem precisar entrar em contato. O horário volta
+                automaticamente para a agenda.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>É difícil configurar?</span>
+              <svg
+                class="faq__chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M5 8l5 5 5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="faq__answer">
+              <p>
+                Não. O sistema possui um passo a passo guiado na primeira
+                utilização. Em poucos minutos sua barbearia estará pronta para
+                receber agendamentos.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>Recebo algum aviso quando um cliente agenda?</span>
+              <svg
+                class="faq__chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M5 8l5 5 5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="faq__answer">
+              <p>
+                Sim. Tanto o dono da barbearia quanto o barbeiro responsável
+                recebem notificação por e-mail sempre que um novo agendamento é
+                criado, alterado ou cancelado.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="glow-line" />
+
+    <!-- ========== CTA FINAL ========== -->
+    <section class="cta-final" id="cta-final">
+      <div class="cta-final__bg"></div>
+      <div class="container cta-final__inner" data-animate="fade-up">
+        <h2 class="cta-final__title">
+          Pronto para profissionalizar<br />sua barbearia?
+        </h2>
+        <p class="cta-final__text">
+          Comece agora e veja a diferença que um sistema profissional faz na
+          organização, no faturamento e na experiência dos seus clientes.
+        </p>
+        <a href="#planos" class="btn btn--gold btn--lg">Começar Agora</a>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <div class="footer__top-glow"></div>
+      <div class="container">
+        <div class="footer__main">
+          <!-- Coluna Brand -->
+          <div class="footer__brand">
+            <a href="#" class="footer__logo">
+              <span class="logo-icon">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                  <rect
+                    width="32"
+                    height="32"
+                    rx="8"
+                    fill="url(#footerLogoGrad)"
+                  />
+                  <path
+                    d="M10 8v16M14 8c3 0 5 1.5 5 4s-2 4-5 4M14 16c4 0 6 1.5 6 4s-2.5 4-6 4"
+                    stroke="#00030C"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <defs>
+                    <linearGradient
+                      id="footerLogoGrad"
+                      x1="0"
+                      y1="0"
+                      x2="32"
+                      y2="32"
+                    >
+                      <stop stop-color="#E1AF65" />
+                      <stop offset="1" stop-color="#c8943e" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
+              <span class="logo-text logo-text--sm"
+                >BarberConnect <span class="logo-highlight">Pro</span></span
+              >
+            </a>
+            <p class="footer__tagline">
+              Sistema profissional de agendamento online para barbearias.
+              Simples de usar, completo de verdade.
+            </p>
+            <div class="footer__socials">
+              <a href="#" class="footer__social" aria-label="Instagram">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="footer__social" aria-label="WhatsApp">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="footer__social" aria-label="LinkedIn">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"
+                  />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Colunas de Navegação -->
+          <div class="footer__nav">
+            <div class="footer__col">
+              <h4>Produto</h4>
+              <ul>
+                <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#planos">Planos</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h4>Suporte</h4>
+              <ul>
+                <li><a href="#faq">FAQ</a></li>
+                <li>
+                  <a href="mailto:contato@barberconnectpro.com.br">Contato</a>
+                </li>
+                <li><a href="#">Central de Ajuda</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h4>Legal</h4>
+              <ul>
+                <li><a href="#">Termos de Uso</a></li>
+                <li><a href="#">Privacidade</a></li>
+                <li><a href="#">Cookies</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Coluna Contato / CTA -->
+          <div class="footer__contact">
+            <h4>Fale com a gente</h4>
+            <p>
+              Tem dúvida ou quer saber mais? Nossa equipe responde em até 24h.
+            </p>
+            <a
+              href="mailto:contato@barberconnectpro.com.br"
+              class="footer__email"
+            >
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+                <rect
+                  x="2"
+                  y="5"
+                  width="16"
+                  height="12"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M2 7l8 5 8-5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              contato@barberconnectpro.com.br
+            </a>
+            <a href="#planos" class="btn btn--gold btn--sm footer__cta-btn"
+              >Começar Agora</a
+            >
+          </div>
+        </div>
+
+        <div class="footer__divider"></div>
+
+        <div class="footer__bottom">
+          <p>&copy; 2026 BarberConnect Pro. Todos os direitos reservados.</p>
+          <p class="footer__love">
+            Feito com dedicação para barbearias brasileiras 🇧🇷
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+  </body>
 </html>
