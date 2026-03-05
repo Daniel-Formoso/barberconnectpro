@@ -1403,6 +1403,7 @@ img {
   gap: 28px;
   max-width: 820px;
   margin: 48px auto 0;
+  padding-top: 20px;
 }
 
 .pricing__grid--single {
@@ -1465,6 +1466,12 @@ img {
   padding: 36px 32px;
   position: relative;
   transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing__card .btn {
+  margin-top: auto;
 }
 
 .pricing__card:hover {
@@ -2150,7 +2157,7 @@ img {
 
 /* === Pricing card entrance === */
 .pricing__card--featured {
-  overflow: hidden;
+  overflow: visible;
 }
 
 .pricing__features--grid li {
@@ -3034,6 +3041,11 @@ body.sidebar-open {
     flex-direction: column;
     text-align: center;
     gap: 6px;
+  }
+
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
   }
 }
 
